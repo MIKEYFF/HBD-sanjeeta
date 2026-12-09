@@ -1,0 +1,629 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Sanjeeta 🌸</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #171c21;
+    color: #f8eee9;
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+#scroll-space {
+    height: 320vh;
+    position: relative;
+}
+
+#scene {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(
+        180deg,
+        rgba(15, 20, 26, .12),
+        transparent 45%,
+        rgba(10, 17, 23, .35)
+    );
+}
+
+.intro {
+    position: fixed;
+    z-index: 3;
+    top: 12%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    text-align: center;
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.intro p {
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: #e6c5c1;
+    margin-bottom: 15px;
+}
+
+.intro h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 9vw, 100px);
+    font-weight: 400;
+    line-height: .95;
+    color: #fff0e9;
+    text-shadow: 0 4px 35px rgba(0,0,0,.2);
+}
+
+.intro .subtitle {
+    margin-top: 20px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #f1d9d2;
+}
+
+.scroll-hint {
+    margin-top: 35px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #f0d8d0;
+    animation: float 2s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(9px); }
+}
+
+.message {
+    position: fixed;
+    z-index: 4;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -40%);
+    width: min(88%, 560px);
+    padding: 42px 35px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,.22);
+    border-radius: 4px;
+    background: rgba(30, 34, 39, .66);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    opacity: 0;
+    transition: opacity 1.2s ease, transform 1.2s ease;
+    pointer-events: none;
+}
+
+.message.visible {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+}
+
+.message .eyebrow {
+    font-size: 9px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #e8b9b6;
+    margin-bottom: 20px;
+}
+
+.message h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(38px, 7vw, 58px);
+    font-weight: 400;
+    line-height: 1.1;
+    color: #fff0e9;
+    margin-bottom: 24px;
+}
+
+.message .letter {
+    color: #e9dcd6;
+    font-size: 13px;
+    line-height: 2;
+    font-weight: 300;
+}
+
+.message .signature {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    color: #e9b8b4;
+    margin-top: 27px;
+}
+
+.message .heart {
+    margin-top: 18px;
+    font-size: 17px;
+    color: #e9b8b4;
+}
+
+.end-note {
+    position: fixed;
+    bottom: 7%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 4;
+    text-align: center;
+    width: 90%;
+    color: #e9d4cf;
+    font-size: 10px;
+    letter-spacing: 3px;
+    opacity: 0;
+    transition: opacity 1s ease;
+    pointer-events: none;
+}
+
+.end-note.visible {
+    opacity: 1;
+}
+
+@media (max-width: 600px) {
+    .intro {
+        top: 14%;
+    }
+
+    .intro p {
+        letter-spacing: 3px;
+    }
+
+    .message {
+        padding: 34px 23px;
+    }
+
+    .message .letter {
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="scroll-space"></div>
+
+<div id="scene">
+    <canvas id="canvas"></canvas>
+</div>
+
+<div class="overlay"></div>
+
+<section class="intro" id="intro">
+    <p>A little something for someone special</p>
+    <h1>Sanjeeta</h1>
+    <div class="subtitle">A garden of wishes, just for you.</div>
+    <div class="scroll-hint">SCROLL TO BEGIN ↓</div>
+</section>
+
+<section class="message" id="message">
+    <div class="eyebrow">A little birthday letter</div>
+
+    <h2>Happy Birthday,<br>Sanjeeta.</h2>
+
+    <div class="letter">
+        Some things are beautiful without even trying.
+        A quiet sunset, the first flowers of spring,
+        and the little moments that make life special.
+
+        <br><br>
+
+        I hope this new chapter brings you happiness,
+        unexpected adventures, countless reasons to smile,
+        and memories you'll always want to keep.
+
+        <br><br>
+
+        Just like these cherry blossoms,
+        may you keep growing, blooming,
+        and becoming more wonderful with every passing year.
+
+        <br><br>
+
+        You deserve all the beautiful things life has to offer.
+    </div>
+
+    <div class="signature">With warmest wishes ♡</div>
+    <div class="heart">✿</div>
+</section>
+
+<div class="end-note" id="endNote">
+    SOME MOMENTS DESERVE TO LAST FOREVER
+</div>
+
+<script>
+(() => {
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
+
+    const intro = document.getElementById("intro");
+    const message = document.getElementById("message");
+    const endNote = document.getElementById("endNote");
+
+    let W = 0;
+    let H = 0;
+    let dpr = 1;
+    let scrollProgress = 0;
+    let petals = [];
+    let blossoms = [];
+    let branches = [];
+    let startTime = performance.now();
+
+    const random = (min, max) =>
+        Math.random() * (max - min) + min;
+
+    function resize() {
+        W = window.innerWidth;
+        H = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        canvas.width = W * dpr;
+        canvas.height = H * dpr;
+
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        createTree();
+        createPetals();
+    }
+
+    function createTree() {
+        branches = [];
+        blossoms = [];
+
+        const baseX = W * 0.52;
+        const baseY = H * 1.02;
+
+        function grow(x, y, length, angle, thickness, depth) {
+            if (depth <= 0 || length < 5) return;
+
+            const bend = random(-0.09, 0.09);
+            const endAngle = angle + bend;
+
+            const endX = x + Math.cos(endAngle) * length;
+            const endY = y + Math.sin(endAngle) * length;
+
+            branches.push({
+                x1: x,
+                y1: y,
+                x2: endX,
+                y2: endY,
+                thickness
+            });
+
+            if (depth <= 2) {
+                const count = Math.floor(random(2, 5));
+
+                for (let i = 0; i < count; i++) {
+                    blossoms.push({
+                        x: endX + random(-18, 18),
+                        y: endY + random(-18, 18),
+                        size: random(3, 7),
+                        rotation: random(0, Math.PI * 2),
+                        shade: random(0.7, 1)
+                    });
+                }
+            }
+
+            const spread = depth > 5 ? 0.55 : 0.8;
+            const nextLength = length * random(0.68, 0.79);
+
+            grow(
+                endX,
+                endY,
+                nextLength,
+                endAngle - random(0.25, spread),
+                thickness * 0.69,
+                depth - 1
+            );
+
+            grow(
+                endX,
+                endY,
+                nextLength * random(0.8, 1.05),
+                endAngle + random(0.25, spread),
+                thickness * 0.69,
+                depth - 1
+            );
+
+            if (Math.random() > 0.45) {
+                grow(
+                    endX,
+                    endY,
+                    nextLength * 0.8,
+                    endAngle + random(-0.2, 0.2),
+                    thickness * 0.65,
+                    depth - 1
+                );
+            }
+        }
+
+        grow(baseX, baseY, H * 0.27, -Math.PI / 2 - 0.2, 22, 9);
+    }
+
+    function createPetals() {
+        petals = [];
+
+        const amount = Math.min(100, Math.floor(W / 9));
+
+        for (let i = 0; i < amount; i++) {
+            petals.push({
+                x: random(0, W),
+                y: random(0, H),
+                size: random(2, 5),
+                speed: random(0.3, 1.3),
+                drift: random(-0.5, 0.5),
+                rotation: random(0, Math.PI * 2),
+                spin: random(-0.025, 0.025),
+                alpha: random(0.35, 0.8)
+            });
+        }
+    }
+
+    function drawSky(time) {
+        const gradient = ctx.createLinearGradient(0, 0, 0, H);
+
+        gradient.addColorStop(0, "#252e3a");
+        gradient.addColorStop(0.42, "#665b63");
+        gradient.addColorStop(0.72, "#a77b76");
+        gradient.addColorStop(1, "#d1a18d");
+
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, W, H);
+
+        const sunX = W * 0.73;
+        const sunY = H * 0.45;
+
+        const glow = ctx.createRadialGradient(
+            sunX, sunY, 5,
+            sunX, sunY, H * 0.27
+        );
+
+        glow.addColorStop(0, "rgba(238,190,157,.32)");
+        glow.addColorStop(1, "rgba(238,190,157,0)");
+
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, W, H);
+    }
+
+    function drawMountain(offset, y, height, color) {
+        ctx.beginPath();
+        ctx.moveTo(0, H);
+
+        for (let x = 0; x <= W + 10; x += 10) {
+            const wave =
+                Math.sin(x * 0.003 + offset) * height * 0.23 +
+                Math.sin(x * 0.008 + offset * 1.7) * height * 0.08;
+
+            ctx.lineTo(x, y + wave);
+        }
+
+        ctx.lineTo(W, H);
+        ctx.closePath();
+
+        ctx.fillStyle = color;
+        ctx.fill();
+    }
+
+    function drawLandscape(time) {
+        const p = scrollProgress;
+
+        drawMountain(p * 0.12, H * 0.55, H * 0.17, "#454750");
+        drawMountain(p * 0.2 + 2, H * 0.62, H * 0.12, "#383e47");
+
+        const lake = ctx.createLinearGradient(0, H * 0.68, 0, H);
+        lake.addColorStop(0, "#65646a");
+        lake.addColorStop(1, "#242f38");
+
+        ctx.fillStyle = lake;
+        ctx.fillRect(0, H * 0.68, W, H * 0.32);
+
+        for (let i = 0; i < 18; i++) {
+            const y = H * 0.73 + i * H * 0.014;
+            const width = random(15, 100);
+
+            ctx.fillStyle = `rgba(232,190,164,${0.025 + Math.sin(time * 0.001 + i) * 0.012})`;
+            ctx.fillRect(
+                W * 0.73 - width / 2 + Math.sin(time * 0.0005 + i) * 12,
+                y,
+                width,
+                1
+            );
+        }
+    }
+
+    function drawTree(time) {
+        const sway = Math.sin(time * 0.0006) * 2;
+        const p = scrollProgress;
+
+        ctx.save();
+
+        const treeX = W * 0.52;
+        const treeY = H * 1.02;
+
+        const scale = Math.min(1, Math.max(0.72, W / 1000));
+
+        ctx.translate(treeX + sway - p * 14, treeY);
+        ctx.scale(scale, scale);
+        ctx.translate(-treeX, -treeY);
+
+        for (const b of branches) {
+            ctx.beginPath();
+            ctx.moveTo(b.x1, b.y1);
+            ctx.lineTo(b.x2, b.y2);
+
+            ctx.strokeStyle = "#292b30";
+            ctx.lineWidth = b.thickness;
+            ctx.lineCap = "round";
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(b.x1 - 1, b.y1);
+            ctx.lineTo(b.x2 - 1, b.y2);
+            ctx.strokeStyle = "rgba(185,144,127,.12)";
+            ctx.lineWidth = Math.max(0.5, b.thickness * 0.15);
+            ctx.stroke();
+        }
+
+        for (const flower of blossoms) {
+            drawBlossom(
+                flower.x,
+                flower.y,
+                flower.size,
+                flower.rotation,
+                flower.shade
+            );
+        }
+
+        ctx.restore();
+    }
+
+    function drawBlossom(x, y, size, rotation, shade) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rotation);
+
+        const colors = [
+            "#d9a5a5",
+            "#e7b8b2",
+            "#edc7c0",
+            "#c98f98"
+        ];
+
+        const color = colors[Math.floor(shade * colors.length) % colors.length];
+
+        for (let i = 0; i < 5; i++) {
+            ctx.rotate(Math.PI * 2 / 5);
+
+            ctx.beginPath();
+            ctx.ellipse(
+                0,
+                -size * 0.65,
+                size * 0.43,
+                size * 0.72,
+                0,
+                0,
+                Math.PI * 2
+            );
+
+            ctx.fillStyle = color;
+            ctx.globalAlpha = 0.88;
+            ctx.fill();
+        }
+
+        ctx.globalAlpha = 1;
+        ctx.beginPath();
+        ctx.arc(0, 0, size * 0.17, 0, Math.PI * 2);
+        ctx.fillStyle = "#d8b58d";
+        ctx.fill();
+
+        ctx.restore();
+    }
+
+    function drawPetals(time) {
+        for (const petal of petals) {
+            petal.y += petal.speed;
+            petal.x += petal.drift + Math.sin(time * 0.001 + petal.y * 0.01) * 0.4;
+            petal.rotation += petal.spin;
+
+            if (petal.y > H + 15) {
+                petal.y = -15;
+                petal.x = random(0, W);
+            }
+
+            if (petal.x < -15) petal.x = W + 15;
+            if (petal.x > W + 15) petal.x = -15;
+
+            ctx.save();
+            ctx.translate(petal.x, petal.y);
+            ctx.rotate(petal.rotation);
+
+            ctx.globalAlpha = petal.alpha;
+            ctx.fillStyle = "#e8b9b8";
+
+            ctx.beginPath();
+            ctx.ellipse(0, 0, petal.size * 0.65, petal.size, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.restore();
+        }
+
+        ctx.globalAlpha = 1;
+    }
+
+    function animate(time) {
+        ctx.clearRect(0, 0, W, H);
+
+        drawSky(time);
+        drawLandscape(time);
+        drawTree(time);
+        drawPetals(time);
+
+        requestAnimationFrame(animate);
+    }
+
+    function handleScroll() {
+        const maxScroll =
+            document.documentElement.scrollHeight - window.innerHeight;
+
+        scrollProgress = maxScroll > 0
+            ? Math.min(1, Math.max(0, window.scrollY / maxScroll))
+            : 0;
+
+        intro.style.opacity = Math.max(0, 1 - scrollProgress * 3);
+        intro.style.transform =
+            `translate(-50%, ${-scrollProgress * 70}px)`;
+
+        if (scrollProgress > 0.48 && scrollProgress < 0.9) {
+            message.classList.add("visible");
+        } else {
+            message.classList.remove("visible");
+        }
+
+        if (scrollProgress >= 0.91) {
+            endNote.classList.add("visible");
+        } else {
+            endNote.classList.remove("visible");
+        }
+    }
+
+    window.addEventListener("resize", resize);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    resize();
+    handleScroll();
+    requestAnimationFrame(animate);
+})();
+</script>
+
+</body>
+</html>
